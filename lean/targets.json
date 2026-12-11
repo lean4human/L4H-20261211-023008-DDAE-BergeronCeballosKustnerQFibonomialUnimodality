@@ -24,6 +24,30 @@
           "value": "这一猜想询问每个 q-斐波那契二项式系数多项式的系数能否先弱递增到一个峰位，再弱递减。它把高斯二项式系数的单峰性问题推广到相应的斐波那契类比。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero factorial is an empty product of value one. A zero parameter gives the constant polynomial one. For degree zero the peak is zero, with both comparison intervals empty. For a positive degree a peak can also occur at either endpoint.",
+        "correspondence": {
+          "conclusion": "For each pair of indices the full coefficient list through the degree has a peak from which the list weakly decreases, with weak increase up to the peak.",
+          "correspondence": "The definition ranges over all adjacent coefficients to the left and right of a bounded natural peak. Multiplication by the nonzero factorial denominator fixes the polynomial to which those comparisons apply.",
+          "definitions": "The original journal gives the Fibonacci initials and recurrence on page 1, positive q-integers on page 2, and the factorial quotient on page 3. Lean uses the same powers and positive Fibonacci indices and clears the nonzero denominator.",
+          "hypotheses": "The source quantifies over both positive natural indices. Lean includes zero. If either index is zero, the empty product and cancellation fix the quotient to the constant one. No index bound or coprimality hypothesis is present.",
+          "reviewer": "site-review-WVNF-jEMmoYNGsILFsiMZAA7WDzY1Y35dL5cx6PaTX4",
+          "scope": "The frozen target covers the entire conjecture. Theorem 1.2 covers only three lower indices, and Conjecture 5.4 concerns a separately quantified family of products.",
+          "source_statement": "Bergeron, Ceballos, and Küstner state Conjecture 2.5 on page 4 of SIGMA 16 (2020), article 076. Connelly and coauthors restate it as Conjecture 1.1 in arXiv version one, page 1, after equation (1.1) and the weak coefficient chains."
+        },
+        "dependencies": "The target imports Mathlib for natural Fibonacci numbers, finite products and sums, and natural-coefficient polynomials. BCK Theorem 2.4 justifies the quotient domain. Cancellation follows in the integer polynomial ring from the denominator having constant coefficient one.",
+        "domains": "The original uses positive natural indices. Lean uses nonnegative parameters, natural coefficients and natural coefficient indices. Every Fibonacci number used as a length has a positive index and is positive.",
+        "evidence": {
+          "audit_sha256": "6035aed2d604ea4e2c29a23a6175a00a4c82e5ca98cebc41e47e87b9a358109b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e5abf845cec1c9877c18a83241a4ce93bc9acf8e551b7e3f49630937597c6dc6"
+        },
+        "nonvacuity": "Theorem 2.4 supplies an actual polynomial for positive indices, and the unit polynomial supplies it on zero boundaries. The numerator and denominator have constant coefficient one, forcing the same for the witness. For positive degree every adjacent pair through the leading term is compared.",
+        "preparer": "site-publication-df9d2a61fae20f5e4f076d92771f0dd023d217f5",
+        "reviewer": "site-review-WVNF-jEMmoYNGsILFsiMZAA7WDzY1Y35dL5cx6PaTX4",
+        "source_sha256": "4bba45df59a6e203acab757889aa15d724ed1d0e403d35dfddc5aa3d3379f3cd",
+        "target_digest": "abec991c3f3f55050489e1ab0b2eef55b56832b06ff1d4d9507a6d3f08f443fd"
+      },
       "source": {
         "authors": [
           "Nantel Bergeron",
@@ -36,7 +60,7 @@
         "revision": "df9d2a61fae20f5e4f076d92771f0dd023d217f5",
         "sha256": "4bba45df59a6e203acab757889aa15d724ed1d0e403d35dfddc5aa3d3379f3cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "abec991c3f3f55050489e1ab0b2eef55b56832b06ff1d4d9507a6d3f08f443fd"
     }
   }
