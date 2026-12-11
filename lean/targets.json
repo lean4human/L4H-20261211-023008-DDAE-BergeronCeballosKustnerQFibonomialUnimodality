@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023008-DDAE-BergeronCeballosKustnerQFibonomialUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of natural numbers $m,n$, let $P_{m,n}(q)$ be the q-Fibonomial polynomial\n$$\nP_{m,n}(q)=\\frac{[F_{m+n}]!_q}{[F_m]!_q[F_n]!_q}.\n$$\nWrite $P_{m,n}(q)=\\sum_{i=0}^{D}c_i q^i$, where $D=\\deg P_{m,n}$. The conjecture asserts that the full coefficient sequence is weakly unimodal. Precisely, there is an index $0\\le M\\le D$ such that\n$$\nc_i\\le c_{i+1}\\quad(0\\le i<M),\\qquad c_{i+1}\\le c_i\\quad(M\\le i<D).\n$$\nThe sequence includes coefficients that vanish between the constant term and the leading term. The peak may be at either endpoint.",
+          "title": "Bergeron–Ceballos–Küstner conjecture on q-Fibonomial unimodality",
+          "value": "The conjecture asks whether the coefficients of every q-Fibonomial polynomial rise weakly to a peak and then fall weakly. It extends the unimodality phenomenon for Gaussian binomial coefficients to their Fibonacci analogues."
+        },
+        "zh": {
+          "statement": "对任意自然数 $m,n$，令 q-斐波那契二项式系数多项式为\n$$\nP_{m,n}(q)=\\frac{[F_{m+n}]!_q}{[F_m]!_q[F_n]!_q}.\n$$\n记 $P_{m,n}(q)=\\sum_{i=0}^{D}c_i q^i$，其中 $D=\\deg P_{m,n}$。猜想断言其完整系数序列弱单峰，即存在 $0\\le M\\le D$ 使得\n$$\nc_i\\le c_{i+1}\\quad(0\\le i<M),\\qquad c_{i+1}\\le c_i\\quad(M\\le i<D).\n$$\n常数项与最高次项之间的零系数也计入序列。峰位可以取在任一端点。",
+          "title": "Bergeron、Ceballos 和 Küstner 的 q-斐波那契二项式系数单峰性猜想",
+          "value": "这一猜想询问每个 q-斐波那契二项式系数多项式的系数能否先弱递增到一个峰位，再弱递减。它把高斯二项式系数的单峰性问题推广到相应的斐波那契类比。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nantel Bergeron",
+          "Cesar Ceballos",
+          "Josef Küstner"
+        ],
+        "locator": "Conjecture 2.5 in Bergeron, Ceballos, and Küstner. Restated as Conjecture 1.1 after definition (1.1) on page 1 of Connelly, Ito, Martinez, Shevchenko, and Yang, arXiv version 1. The first paragraph of Section 5.1 on page 13 records the open general case.",
+        "path": "README.md",
+        "prior_credit": "Bergeron, Ceballos, and Küstner introduced the q-Fibonomial polynomials and posed the unimodality conjecture. Connelly, Ito, Martinez, Shevchenko, and Yang proved the cases with lower index one, two, or three in Theorem 1.2.",
+        "revision": "df9d2a61fae20f5e4f076d92771f0dd023d217f5",
+        "sha256": "4bba45df59a6e203acab757889aa15d724ed1d0e403d35dfddc5aa3d3379f3cd"
+      },
+      "state": "preparing",
+      "target_digest": "abec991c3f3f55050489e1ab0b2eef55b56832b06ff1d4d9507a6d3f08f443fd"
+    }
+  }
 }
