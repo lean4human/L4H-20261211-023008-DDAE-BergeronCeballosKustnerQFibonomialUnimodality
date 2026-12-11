@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero initial value is part of the recurrence. The first factor uses Fibonacci index one and hence length one.",
+      "clause": "fibonacci",
+      "conclusion": "The numerator and both denominator factorials use the same ordinary Fibonacci sequence.",
+      "definitions": "Nat.fib gives the ordinary Fibonacci sequence with initials zero and one and each next value the sum of the preceding two.",
+      "dependencies": "The target takes the Fibonacci sequence directly from Mathlib Nat.fib within the finite product.",
+      "hypotheses": "The recurrence takes a natural index. The factorial argument is the successor of a natural product index, hence is positive.",
+      "nonvacuity": "The first positive-index value is one and the additive recurrence ensures all subsequent positive-index values are positive.",
+      "quantifiers": "The source recurrence applies at every nonnegative index in the displayed successor convention. The factorial calls the sequence only at positive indices.",
+      "scope_and_credit": "BCK page 1 sets the initial values and recurrence. Connelly and coauthors repeat them on page 2 in Section 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one gives the unit polynomial. Length zero gives an empty sum in Lean and never occurs as a factorial factor.",
+      "clause": "q-integer",
+      "conclusion": "The finite sum is the same geometric polynomial as the q-integer on page 2 of the original.",
+      "definitions": "The summands are powers of the formal polynomial indeterminate from exponent zero up to the length minus one.",
+      "dependencies": "Finite ranges and the polynomial indeterminate and powers are provided by Mathlib.",
+      "hypotheses": "Only positive lengths occur in factorial factors because the Fibonacci indices in those factors are positive.",
+      "nonvacuity": "Every positive length includes exponent zero exactly once, yielding constant coefficient one.",
+      "quantifiers": "For every positive length the finite sum indexes every natural exponent below that length.",
+      "scope_and_credit": "BCK page 2 defines the positive-length q-integer. Connelly and coauthors use the same one in equation (1.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the index is zero there are no factors and the product equals the unit polynomial.",
+      "clause": "fib-factorial",
+      "conclusion": "The resulting product supplies the factorial at each of the two parameters and at their sum.",
+      "definitions": "The product uses natural range indices starting at zero and adds one before applying Nat.fib, placing the first and last factor correctly.",
+      "dependencies": "The definition uses the preceding q-integer, Nat.fib and Mathlib finite products with the unit as empty value.",
+      "hypotheses": "The factorial index ranges over all natural numbers. Each factor has positive length by the successor index.",
+      "nonvacuity": "Every individual factor has constant coefficient one, so each factorial has constant coefficient one, even the empty one.",
+      "quantifiers": "For index t the finite product ranges once over each positive Fibonacci index at most t.",
+      "scope_and_credit": "The factorial is given on BCK page 3 and in Connelly equation (1.1). The empty product supplies the zero extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either index is zero then the remaining factorial is both numerator and denominator after the empty factor is removed. Cancellation gives the constant one.",
+      "clause": "universal-quotient",
+      "conclusion": "The multiplication equation determines the q-Fibonomial for that pair, and the same witness is subject to the adjacent coefficient comparisons.",
+      "definitions": "The product of the two factorials multiplies the witness to the factorial at the sum. This clears exactly the denominator of the source quotient.",
+      "dependencies": "Natural-coefficient polynomials embed in the integer-coefficient polynomial ring. Cancellation of the nonzero denominator gives uniqueness, and Theorem 2.4 gives existence in the required coefficient domain for the original indices.",
+      "hypotheses": "For positive parameters Theorem 2.4 gives a polynomial with natural coefficients. For a zero parameter the quotient is the unit polynomial. There is no coprimality or size restriction.",
+      "nonvacuity": "The numerator and denominator have constant coefficient one. The equation forces the witness constant coefficient to be one, so its degree and leading term are those of a nonzero polynomial.",
+      "quantifiers": "Both parameters are universally quantified, with an existential polynomial for each pair. The source starts with positive parameters and the Lean target includes zero.",
+      "scope_and_credit": "The quotient is defined on BCK page 3 and in Connelly equation (1.1). The unconditional polynomiality result is BCK Theorem 2.4. Both conjectures quantify over the resulting family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The peak may be either endpoint and degree zero gives peak zero. The weak inequalities permit plateaus, including at the peak.",
+      "clause": "weak-unimodality",
+      "conclusion": "The adjacent coefficients rise by weak inequalities up to the peak and fall by weak inequalities after it. Together the inequalities state precisely weak unimodality.",
+      "definitions": "The Lean coefficient at a natural index is the corresponding coefficient of the polynomial expansion. The quotient identity ensures that its natural degree is the degree of a nonzero polynomial.",
+      "dependencies": "Mathlib supplies polynomial coefficients and natural degree. Nonzero follows from the quotient equation and connects the last index to the leading coefficient.",
+      "hypotheses": "The first comparisons use indices strictly below the peak. The second use indices at least the peak and strictly below the degree.",
+      "nonvacuity": "Every adjacent pair through the leading term is checked once, including pairs containing interior zero coefficients. For a constant polynomial the singleton list is unimodal.",
+      "quantifiers": "For each pair the quotient witness has a natural peak at most its actual degree. The two universal index ranges cover all adjacent pairs up to that degree.",
+      "scope_and_credit": "BCK Conjecture 2.5 states unimodality on page 4. Connelly and coauthors state the weak inequalities on page 1 and record the unresolved general case in Section 5.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e5abf845cec1c9877c18a83241a4ce93bc9acf8e551b7e3f49630937597c6dc6",
+  "repository": "lean4human/L4H-20261211-023008-DDAE-BergeronCeballosKustnerQFibonomialUnimodality",
+  "reviewer_operation": "site-review-WVNF-jEMmoYNGsILFsiMZAA7WDzY1Y35dL5cx6PaTX4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "BCK define the ordinary Fibonacci numbers on page 1, positive q-integers on page 2, and the factorial quotient for positive natural indices on page 3. Their Theorem 2.4 gives coefficients in the nonnegative integers, and their Conjecture 2.5 on page 4 asks for unimodality of precisely that family. Connelly and coauthors restate the same conjecture as Conjecture 1.1 on page 1 of arXiv version one, with the matching quotient in equation (1.1) and weak coefficient inequalities. The two Lean parameters range over all natural numbers. At either zero boundary the empty factorial is one and cancellation gives the constant polynomial one, which has peak zero. Thus the full original assertion implies the frozen assertion, and its converse follows by restricting both indices to positive values. The five anchored clauses account for the Fibonacci sequence, q-integer, factorial, universal quotient and complete weak peak comparisons. Clearing a denominator with constant coefficient one identifies the unique nonzero polynomial. The comparisons include internal zeros and permit equal coefficients and endpoint peaks. The small-index theorem is partial. Section 5.1 explicitly records the unresolved general case. The product necessity branch and the rational Catalan nonnegativity claim have their own source coordinates.",
+  "source_digest": "4bba45df59a6e203acab757889aa15d724ed1d0e403d35dfddc5aa3d3379f3cd",
+  "target_id": "proposition"
+}

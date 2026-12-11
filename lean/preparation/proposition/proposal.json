@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Fibonacci numbers satisfy $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$ for $j\\ge0$.",
+      "id": "fibonacci",
+      "lean_fragment": "fun j => qInteger (Nat.fib (j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $s$, put $[s]_q=1+q+\\cdots+q^{s-1}$.",
+      "id": "q-integer",
+      "lean_fragment": "let qInteger : ℕ → Polynomial ℕ := fun length =>\n    Finset.sum (Finset.range length) (fun exponent =>\n      (Polynomial.X : Polynomial ℕ) ^ exponent)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $t\\ge0$, put $[F_t]!_q=\\prod_{j=1}^{t}[F_j]_q$, with empty product $1$.",
+      "id": "fib-factorial",
+      "lean_fragment": "let fibFactorial : ℕ → Polynomial ℕ := fun index =>\n    Finset.prod (Finset.range index) (fun j => qInteger (Nat.fib (j + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of natural numbers $m,n$, let $P_{m,n}(q)$ be the q-Fibonomial polynomial\n$$\nP_{m,n}(q)=\\frac{[F_{m+n}]!_q}{[F_m]!_q[F_n]!_q}.\n$$",
+      "id": "universal-quotient",
+      "lean_fragment": "∀ m n : ℕ,\n    ∃ P : Polynomial ℕ,\n      P * (fibFactorial m * fibFactorial n) = fibFactorial (m + n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $P_{m,n}(q)=\\sum_{i=0}^{D}c_i q^i$, where $D=\\deg P_{m,n}$. The conjecture asserts that the full coefficient sequence is weakly unimodal. Precisely, there is an index $0\\le M\\le D$ such that\n$$\nc_i\\le c_{i+1}\\quad(0\\le i<M),\\qquad c_{i+1}\\le c_i\\quad(M\\le i<D).\n$$\nThe sequence includes coefficients that vanish between the constant term and the leading term. The peak may be at either endpoint.",
+      "id": "weak-unimodality",
+      "lean_fragment": "∃ peak : ℕ,\n        peak ≤ P.natDegree ∧\n        (∀ i : ℕ, i < peak → P.coeff i ≤ P.coeff (i + 1)) ∧\n        (∀ i : ℕ, peak ≤ i → i < P.natDegree → P.coeff (i + 1) ≤ P.coeff i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-df9d2a61fae20f5e4f076d92771f0dd023d217f5",
+  "reading": {
+    "en": {
+      "contribution": "The target extends the journal’s positive indices by the trivial zero cases. For every pair it uses the entire coefficient sequence through the leading term, including any internal zeros. It allows flat stretches and either endpoint as a peak.",
+      "credit": "Nantel Bergeron, Cesar Ceballos, and Josef Küstner introduced these polynomials and stated Conjecture 2.5 on page four of their 2020 journal article. Their Theorem 2.4 established polynomiality with nonnegative integer coefficients. Connelly, Ito, Martinez, Shevchenko, and Yang restated the conjecture and proved weak unimodality for lower indices one, two, and three in Theorem 1.2.",
+      "motivation": "The conjecture asks whether weak unimodality of Gaussian binomial coefficients extends to their Fibonacci analogues.",
+      "statement": "For every pair of natural numbers $m,n$, let $P_{m,n}(q)$ be the q-Fibonomial polynomial\n$$\nP_{m,n}(q)=\\frac{[F_{m+n}]!_q}{[F_m]!_q[F_n]!_q}.\n$$\nWrite $P_{m,n}(q)=\\sum_{i=0}^{D}c_i q^i$, where $D=\\deg P_{m,n}$. The conjecture asserts that the full coefficient sequence is weakly unimodal. Precisely, there is an index $0\\le M\\le D$ such that\n$$\nc_i\\le c_{i+1}\\quad(0\\le i<M),\\qquad c_{i+1}\\le c_i\\quad(M\\le i<D).\n$$\nThe sequence includes coefficients that vanish between the constant term and the leading term. The peak may be at either endpoint.",
+      "title": "Bergeron–Ceballos–Küstner conjecture on q-Fibonomial unimodality"
+    },
+    "zh": {
+      "contribution": "目标在原刊的正整数范围上补入恒成立的零参数情形。对每一对指标，考查从常数项到最高次项的全体系数，包括内部零系数，允许平台和端点峰位。",
+      "credit": "Nantel Bergeron、Cesar Ceballos 和 Josef Küstner 引入这些多项式，在二〇二〇年原刊第 4 页提出猜想 2.5，并以定理 2.4 确立非负整系数多项式性。Connelly、Ito、Martinez、Shevchenko 和 Yang 重述猜想，并以定理 1.2 证明下方指标为一、二或三时的弱单峰性。",
+      "motivation": "猜想询问高斯二项式系数的弱单峰性是否延伸到相应的斐波那契类比。",
+      "statement": "对任意自然数 $m,n$，令 q-斐波那契二项式系数多项式为\n$$\nP_{m,n}(q)=\\frac{[F_{m+n}]!_q}{[F_m]!_q[F_n]!_q}.\n$$\n记 $P_{m,n}(q)=\\sum_{i=0}^{D}c_i q^i$，其中 $D=\\deg P_{m,n}$。猜想断言其完整系数序列弱单峰，即存在 $0\\le M\\le D$ 使得\n$$\nc_i\\le c_{i+1}\\quad(0\\le i<M),\\qquad c_{i+1}\\le c_i\\quad(M\\le i<D).\n$$\n常数项与最高次项之间的零系数也计入序列。峰位可以取在任一端点。",
+      "title": "Bergeron、Ceballos 和 Küstner 的 q-斐波那契二项式系数单峰性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-023008-DDAE-BergeronCeballosKustnerQFibonomialUnimodality",
+  "review_scope": {
+    "boundary_cases": "The zero factorial is an empty product of value one. A zero parameter gives the constant polynomial one. For degree zero the peak is zero, with both comparison intervals empty. For a positive degree a peak can also occur at either endpoint.",
+    "correspondence": {
+      "conclusion": "For each pair of indices the full coefficient list through the degree has a peak from which the list weakly decreases, with weak increase up to the peak.",
+      "correspondence": "The definition ranges over all adjacent coefficients to the left and right of a bounded natural peak. Multiplication by the nonzero factorial denominator fixes the polynomial to which those comparisons apply.",
+      "definitions": "The original journal gives the Fibonacci initials and recurrence on page 1, positive q-integers on page 2, and the factorial quotient on page 3. Lean uses the same powers and positive Fibonacci indices and clears the nonzero denominator.",
+      "hypotheses": "The source quantifies over both positive natural indices. Lean includes zero. If either index is zero, the empty product and cancellation fix the quotient to the constant one. No index bound or coprimality hypothesis is present.",
+      "reviewer": "site-review-WVNF-jEMmoYNGsILFsiMZAA7WDzY1Y35dL5cx6PaTX4",
+      "scope": "The frozen target covers the entire conjecture. Theorem 1.2 covers only three lower indices, and Conjecture 5.4 concerns a separately quantified family of products.",
+      "source_statement": "Bergeron, Ceballos, and Küstner state Conjecture 2.5 on page 4 of SIGMA 16 (2020), article 076. Connelly and coauthors restate it as Conjecture 1.1 in arXiv version one, page 1, after equation (1.1) and the weak coefficient chains."
+    },
+    "dependencies": "The target imports Mathlib for natural Fibonacci numbers, finite products and sums, and natural-coefficient polynomials. BCK Theorem 2.4 justifies the quotient domain. Cancellation follows in the integer polynomial ring from the denominator having constant coefficient one.",
+    "domains": "The original uses positive natural indices. Lean uses nonnegative parameters, natural coefficients and natural coefficient indices. Every Fibonacci number used as a length has a positive index and is positive.",
+    "nonvacuity": "Theorem 2.4 supplies an actual polynomial for positive indices, and the unit polynomial supplies it on zero boundaries. The numerator and denominator have constant coefficient one, forcing the same for the witness. For positive degree every adjacent pair through the leading term is compared.",
+    "preparer": "site-publication-df9d2a61fae20f5e4f076d92771f0dd023d217f5",
+    "reviewer": "site-review-WVNF-jEMmoYNGsILFsiMZAA7WDzY1Y35dL5cx6PaTX4",
+    "source_sha256": "4bba45df59a6e203acab757889aa15d724ed1d0e403d35dfddc5aa3d3379f3cd",
+    "target_digest": "abec991c3f3f55050489e1ab0b2eef55b56832b06ff1d4d9507a6d3f08f443fd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nantel Bergeron",
+      "Cesar Ceballos",
+      "Josef Küstner"
+    ],
+    "locator": "Conjecture 2.5 in Bergeron, Ceballos, and Küstner. Restated as Conjecture 1.1 after definition (1.1) on page 1 of Connelly, Ito, Martinez, Shevchenko, and Yang, arXiv version 1. The first paragraph of Section 5.1 on page 13 records the open general case.",
+    "path": "README.md",
+    "prior_credit": "Bergeron, Ceballos, and Küstner introduced the q-Fibonomial polynomials and posed the unimodality conjecture. Connelly, Ito, Martinez, Shevchenko, and Yang proved the cases with lower index one, two, or three in Theorem 1.2.",
+    "revision": "df9d2a61fae20f5e4f076d92771f0dd023d217f5",
+    "sha256": "4bba45df59a6e203acab757889aa15d724ed1d0e403d35dfddc5aa3d3379f3cd"
+  },
+  "source_digest": "4bba45df59a6e203acab757889aa15d724ed1d0e403d35dfddc5aa3d3379f3cd",
+  "sources": {
+    "README.md": {
+      "sha256": "4bba45df59a6e203acab757889aa15d724ed1d0e403d35dfddc5aa3d3379f3cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let qInteger : ℕ → Polynomial ℕ := fun length =>\n    Finset.sum (Finset.range length) (fun exponent =>\n      (Polynomial.X : Polynomial ℕ) ^ exponent)\n  let fibFactorial : ℕ → Polynomial ℕ := fun index =>\n    Finset.prod (Finset.range index) (fun j => qInteger (Nat.fib (j + 1)))\n  ∀ m n : ℕ,\n    ∃ P : Polynomial ℕ,\n      P * (fibFactorial m * fibFactorial n) = fibFactorial (m + n) ∧\n      ∃ peak : ℕ,\n        peak ≤ P.natDegree ∧\n        (∀ i : ℕ, i < peak → P.coeff i ≤ P.coeff (i + 1)) ∧\n        (∀ i : ℕ, peak ≤ i → i < P.natDegree → P.coeff (i + 1) ≤ P.coeff i)\n",
+    "state": "preparing",
+    "target_digest": "abec991c3f3f55050489e1ab0b2eef55b56832b06ff1d4d9507a6d3f08f443fd"
+  },
+  "target_id": "proposition"
+}
